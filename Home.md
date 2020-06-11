@@ -13,3 +13,7 @@ In the above sense we have the root of the project holding all of the HTML that 
 ## Config
 The basic configuration in config.php contains the database (simple mysql database) credentials and link to connection, as well as a path for logging that suits better for debugging.
 Other configuration to be noted is that this was created to be run locally on the linux machine with apache2. It is not made to be accessible through the web, and I was only accessing it through `localhost/page.php` endpoint.
+
+## Database
+There are very few entities in this application, there is administrators, users and applications. It is heavily implied that administrators are also users with extra privilage so they share a single table with a flag `type_admin` to distinguish them. Now  normally in situations that you have two full entities where one is connected to the other you would use 3 tables, one for each entity and one that only make the connection between the ids of those two.
+For simplicity reasons the 3rd table was not created as in this scenario an application will always be connected to a single user, therefore I included the user id in the application to make things easier and simpler. Therefore the only tables in the EER will be `user` and `application`.
